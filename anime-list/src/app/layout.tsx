@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, Sora } from "next/font/google";
 import "./globals.css";
-import { Header } from "../components/layout/header-nav/header";
+import AppShell from "../components/layout/app-shell";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const sora = Sora({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
 
 export const metadata: Metadata = {
     title: "Anime List",
@@ -15,8 +15,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     return (
         <html lang="en" className={`${inter.variable} ${sora.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col">
-                <Header />
-                {children}
+                <AppShell>{children}</AppShell>
             </body>
         </html>
     );
