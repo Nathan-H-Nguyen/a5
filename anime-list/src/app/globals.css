@@ -1,26 +1,49 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --font-sans: var(--font-inter);
+    --font-mono: var(--font-sora);
+}
+
+@theme {
+    --color-base: #0b0d14;
+    --color-surface: #141824;
+    --color-elevated: #1d2232;
+
+    --color-line: #2a3144;
+    --color-line-strong: #626c88;
+
+    --color-fg: #e8eaf2;
+    --color-fg-muted: #9aa3b8;
+
+    --color-accent: #ff5c8a;
+    --color-accent-hover: #ff7aa0;
+    --color-on-accent: #0b0d14;
+
+    --radius-card: 0.875rem;
+    --shadow-card-hover: 0 8px 24px -8px rgb(255 92 138 / 0.35);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    :root {
+        --background: #0a0a0a;
+        --foreground: #ededed;
+    }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    @apply bg-base text-fg font-sans antialiased;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
