@@ -1,0 +1,27 @@
+import "server-only";
+import { apiFetch } from "../api/api-client";
+import type { AnimeCardData } from "@/src/types/types";
+
+type TrendingAnimeResponse = {
+    Page: { media: AnimeCardData[] };
+};
+
+export async function getTrendingAnime(perPage = 12): Promise<AnimeCardData[]> {
+    const data = await apiFetch<TrendingAnimeResponse>(
+        `
+        query TrendingAnime($perPage: Int) {
+            Page(page: 1, perPage: $perPage) {
+                media(type: ANIME, sort: TRENDING_DESC, isAdult: false) {
+                    id
+                    title { romaji english }
+                    coverImage { large color }
+                    averageScore
+                    format
+                }
+            }
+        }
+        `,
+        { perPage },
+    );
+    return data.Page.media;
+}
