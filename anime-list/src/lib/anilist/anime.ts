@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import { apiFetch } from "../api/api-client";
 import type { AnimeCardData } from "@/src/types/types";
 
-type TrendingAnimeResponse = {
+type AnimeResponse = {
     Page: { media: AnimeCardData[] };
 };
 
@@ -11,7 +11,7 @@ export async function getTrendingAnime(perPage = 12): Promise<AnimeCardData[]> {
     "use cache";
     cacheLife("hours");
 
-    const data = await apiFetch<TrendingAnimeResponse>(
+    const data = await apiFetch<AnimeResponse>(
         `
         query TrendingAnime($perPage: Int) {
             Page(page: 1, perPage: $perPage) {
@@ -34,7 +34,7 @@ export async function getTopRatedAnime(perPage = 12): Promise<AnimeCardData[]> {
     "use cache";
     cacheLife("hours");
 
-    const data = await apiFetch<TrendingAnimeResponse>(
+    const data = await apiFetch<AnimeResponse>(
         `
         query TrendingAnime($perPage: Int) {
             Page(page: 1, perPage: $perPage) {
