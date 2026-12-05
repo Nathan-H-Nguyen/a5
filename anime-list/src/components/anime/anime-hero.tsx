@@ -37,7 +37,9 @@ export default function AnimeHero({ anime }: AnimeHeroProps) {
                 </div>
 
                 <div className="flex flex-row gap-3">
-                    <AnimeBadge text={`${anime.averageScore.toString()}%`} />
+                    <AnimeBadge
+                        text={`${anime.averageScore ? anime.averageScore.toString() + "%" : "N/A"}`}
+                    />
                     <AnimeBadge text={format} />
                     <AnimeBadge text={`${anime.episodes ?? 0} Eps`} />
                     <AnimeBadge text={status} />
