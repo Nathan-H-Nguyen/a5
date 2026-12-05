@@ -9,7 +9,6 @@ type AnimeHeroProps = {
 };
 
 export default function AnimeHero({ anime }: AnimeHeroProps) {
-    const title = formatAnimeTitle(anime.title);
     const format = formatAnimeFormat(anime.format);
     const status = formatStatus(anime.status);
 
@@ -31,7 +30,10 @@ export default function AnimeHero({ anime }: AnimeHeroProps) {
 
             <div className="min-w-0 flex flex-col items-center gap-3 sm:items-start">
                 <div className="flex flex-col gap-1">
-                    <h1 className="text-xl font-bold sm:text-2xl lg:text-3xl">{title}</h1>
+                    <h1 className="text-xl font-bold sm:text-2xl lg:text-3xl">
+                        {anime.title.english}
+                    </h1>
+                    <h2>{anime.title.romaji}</h2>
                 </div>
 
                 <div className="flex flex-row gap-3">
