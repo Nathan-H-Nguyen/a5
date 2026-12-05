@@ -72,7 +72,6 @@ export async function getAnimeById(id: number): Promise<AnimeDetails | null> {
                 coverImage { large color }
                 averageScore
                 format
-                bannerImage
                 description
                 status
                 episodes

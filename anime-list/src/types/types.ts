@@ -25,7 +25,6 @@ export type AnimeDetails = {
     };
     averageScore: number;
     format: AnimeFormat;
-    bannerImage: string;
     description: string;
     status: string;
     episodes: number;
