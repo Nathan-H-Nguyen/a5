@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense, use } from "react";
 
 type NavLinkProps = {
     href: string;
@@ -15,10 +16,7 @@ function isActivePath(pathname: string, href: string): boolean {
     return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export default function NavLink({ href, children }: NavLinkProps) {
-    const pathname = usePathname();
-    const isActive = isActivePath(pathname, href);
-
+function PreSuspenseNavLink({ href, children, isActive }: NavLinkProps & { isActive: boolean }) {
     return (
         <Link
             href={href}
@@ -27,5 +25,28 @@ export default function NavLink({ href, children }: NavLinkProps) {
         >
             {children}
         </Link>
+    );
+}
+
+function PostSuspenseNavLink({ href, children }: NavLinkProps) {
+    const pathname = usePathname();
+    return (
+        <PreSuspenseNavLink href={href} isActive={isActivePath(pathname, href)}>
+            {children}
+        </PreSuspenseNavLink>
+    );
+}
+
+export default function NavLink({ href, children }: NavLinkProps) {
+    return (
+        <Suspense
+            fallback={
+                <PreSuspenseNavLink href={href} isActive={false}>
+                    {children}
+                </PreSuspenseNavLink>
+            }
+        >
+            <PostSuspenseNavLink href={href}>{children}</PostSuspenseNavLink>
+        </Suspense>
     );
 }
