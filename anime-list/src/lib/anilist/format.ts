@@ -1,5 +1,4 @@
 import type { AnimeFormat, AnimeTitle } from "@/src/types/types";
-import { format } from "path";
 
 const FORMAT_LABELS: Record<AnimeFormat, string> = {
     TV: "TV",
