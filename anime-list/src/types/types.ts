@@ -25,11 +25,11 @@ export type AnimeDetails = {
     };
     averageScore: number;
     format: AnimeFormat;
-    bannerImage: string | null;
+    bannerImage: string;
     description: string;
     status: string;
-    episodes: number | null;
-    duration: number | null; // Duration in minutes
+    episodes: number;
+    duration: number; // Duration in minutes
     season: string;
     seasonYear: number;
     genres: string[];
