@@ -33,7 +33,7 @@ export default function AnimeHero({ anime }: AnimeHeroProps) {
                     <h1 className="text-xl font-bold sm:text-2xl lg:text-3xl">
                         {anime.title.english}
                     </h1>
-                    <h2>{anime.title.romaji}</h2>
+                    <h2 className="text-fg-muted">{anime.title.romaji}</h2>
                 </div>
 
                 <div className="flex flex-row gap-3">
