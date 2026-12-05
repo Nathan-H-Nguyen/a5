@@ -25,7 +25,7 @@ export default function AnimeInfo({ anime }: AnimeInfoProps) {
             />
 
             <p
-                className="max-w-prose leading-relaxed lg:col-start-1"
+                className="max-w-prose leading-relaxed text-fg-muted lg:col-start-1"
                 dangerouslySetInnerHTML={{ __html: anime.description }}
             />
         </section>
