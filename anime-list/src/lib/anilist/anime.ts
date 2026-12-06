@@ -124,11 +124,11 @@ export async function searchAnime(search: string, perPage = 12): Promise<AnimeCa
     try {
         const data = await apiFetch<AnimeResponse>(
             `
-        query SearchAnime($search: string, $perPage: Int) {
+        query SearchAnime($search: String, $perPage: Int) {
             Page(page: 1, perPage: $perPage) {
                 media(search: $search, type: ANIME, sort: SEARCH_MATCH, isAdult: false) {
                     id
-                    title { romaji enlgish}
+                    title { romaji english}
                     coverImage { large color }
                     averageScore
                     format
