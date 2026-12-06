@@ -37,4 +37,16 @@ export type AnimeDetails = {
             name: string;
         }[];
     };
+    relations: {
+        edges: AnimeRelationEdge[];
+    };
+};
+
+export type AnimeRelationEdge = {
+    relationType: string;
+    node: Omit<AnimeCardData, "format"> & {
+        type: "ANIME" | "MANGA";
+        isAdult: boolean;
+        format: string;
+    };
 };

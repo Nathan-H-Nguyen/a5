@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife } from "next/cache";
 import { apiFetch } from "../api/api-client";
-import type { AnimeCardData, AnimeDetails } from "@/src/types/types";
+import type { AnimeCardData, AnimeDetails, AnimeFormat } from "@/src/types/types";
 import { ApiError } from "../api/api-client";
 
 type AnimeResponse = {
@@ -80,6 +80,21 @@ export async function getAnimeById(id: number): Promise<AnimeDetails | null> {
                 seasonYear
                 genres
                 studios(isMain: true) { nodes { name } }
+
+                relations {
+                    edges {
+                        relationType
+                        node {
+                            id
+                            type
+                            isAdult
+                            title { romaji english }
+                            coverImage { large color }
+                            averageScore
+                            format
+                        }
+                    }
+                }
             }
         }
         `,
@@ -94,4 +109,10 @@ export async function getAnimeById(id: number): Promise<AnimeDetails | null> {
 
         throw error;
     }
+}
+
+export function getRelatedAnime(anime: AnimeDetails): AnimeCardData[] {
+    return anime.relations.edges
+        .filter((edge) => edge.node.type === "ANIME" && !edge.node.isAdult)
+        .map((edge) => ({ ...edge.node, format: edge.node.format as AnimeFormat }));
 }
