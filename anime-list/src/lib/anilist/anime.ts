@@ -121,8 +121,9 @@ export async function searchAnime(search: string, perPage = 12): Promise<AnimeCa
     "use cache";
     cacheLife("hours");
 
-    const data = await apiFetch<AnimeResponse>(
-        `
+    try {
+        const data = await apiFetch<AnimeResponse>(
+            `
         query SearchAnime($search: string, $perPage: Int) {
             Page(page: 1, perPage: $perPage) {
                 media(search: $search, type: ANIME, sort: SEARCH_MATCH, isAdult: false) {
@@ -135,7 +136,10 @@ export async function searchAnime(search: string, perPage = 12): Promise<AnimeCa
             }
         }
         `,
-        { search, perPage },
-    );
-    return data.Page.media;
+            { search, perPage },
+        );
+        return data.Page.media;
+    } catch (error) {
+        return [];
+    }
 }
