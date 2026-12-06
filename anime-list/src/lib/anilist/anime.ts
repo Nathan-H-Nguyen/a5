@@ -116,3 +116,26 @@ export function getRelatedAnime(anime: AnimeDetails): AnimeCardData[] {
         .filter((edge) => edge.node.type === "ANIME" && !edge.node.isAdult)
         .map((edge) => ({ ...edge.node, format: edge.node.format as AnimeFormat }));
 }
+
+export async function searchAnime(search: string, perPage = 12): Promise<AnimeCardData[]> {
+    "use cache";
+    cacheLife("hours");
+
+    const data = await apiFetch<AnimeResponse>(
+        `
+        query SearchAnime($search: string, $perPage: Int) {
+            Page(page: 1, perPage: $perPage) {
+                media(search: $search, type: ANIME, sort: SEARCH_MATCH, isAdult: false) {
+                    id
+                    title { romaji enlgish}
+                    coverImage { large color }
+                    averageScore
+                    format
+                }
+            }
+        }
+        `,
+        { search, perPage },
+    );
+    return data.Page.media;
+}
