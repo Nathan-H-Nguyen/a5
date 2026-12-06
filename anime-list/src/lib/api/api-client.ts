@@ -54,5 +54,12 @@ export async function apiFetch<T>(
         throw new ApiError("Error, AniList returned invalid response", response.status);
     }
 
+    if (!response.ok || json.errors?.length || !json.data) {
+        throw new ApiError(
+            json.errors?.[0].message ?? "AniList request failed",
+            json.errors?.[0].status ?? response.status,
+        );
+    }
+
     return json.data;
 }
