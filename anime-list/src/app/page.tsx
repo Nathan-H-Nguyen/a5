@@ -1,5 +1,6 @@
 import AnimeGrid from "../components/anime/anime-grid";
 import { getTrendingAnime, getTopRatedAnime } from "../lib/anilist/anime";
+import SearchCombobox from "../components/search/search-combobox";
 
 export default async function Home() {
     const trendingAnime = await getTrendingAnime();
@@ -14,6 +15,7 @@ export default async function Home() {
                     </h1>
                     <p className="text-fg-muted text-center">Search from over 20,000+ titles</p>
                 </div>
+                <SearchCombobox />
             </section>
 
             <section className="mt-8 flex flex-col gap-4 sm:mt-12">
